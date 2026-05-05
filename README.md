@@ -1,42 +1,45 @@
 # Bug Bounty Automation
 
-A professional bug bounty reconnaissance and vulnerability discovery automation repository centered around the `believe.sh` shell script.
+[![License](https://img.shields.io/github/license/aatif1221/bug-bounty-automation?style=flat-square)](LICENSE) [![Issues](https://img.shields.io/github/issues/aatif1221/bug-bounty-automation?style=flat-square)](https://github.com/aatif1221/bug-bounty-automation/issues) [![Top Language](https://img.shields.io/github/languages/top/aatif1221/bug-bounty-automation?style=flat-square)](https://github.com/aatif1221/bug-bounty-automation) [![Repo Size](https://img.shields.io/github/repo-size/aatif1221/bug-bounty-automation?style=flat-square)](https://github.com/aatif1221/bug-bounty-automation) [![Security Policy](https://img.shields.io/badge/security-policy-blue?style=flat-square)](SECURITY.md)
 
-This project showcases automated bug bounty workflows for reconnaissance, subdomain enumeration, URL collection, and vulnerability scanning.
+A professional bug bounty reconnaissance automation repository built around the `believe.sh` shell script. Ideal for demonstrating automation, reconnaissance workflow, and security tooling integration in interviews.
 
 ---
 
 ## 🚀 Project Overview
 
-`believe.sh` is a Bash automation script designed to accelerate early-stage bug bounty reconnaissance. It gathers subdomains, resolves live hosts, discovers open ports, collects URLs from multiple sources, and performs basic vulnerability checks using common security tooling.
+`believe.sh` is a Bash-based automation script designed to accelerate bug bounty reconnaissance. It automates:
 
-The repository is structured for easy review by interviewers and security professionals, with clear documentation, a license, and contribution guidelines.
+- subdomain enumeration
+- live host validation
+- port discovery
+- URL collection
+- basic vulnerability analysis
 
----
-
-## ✅ Key Features
-
-- Subdomain enumeration with:
-  - `findomain-linux`
-  - `subfinder`
-  - `assetfinder`
-  - `amass`
-  - `github-subdomains`
-  - `puredns`
-- Live host resolution via `httpx`
-- IP extraction and port scanning with `domaintoip.sh` and `naabu`
-- URL collection using `gau`, `waybackurls`, and `ParamSpider`
-- URL filtering and vulnerability checks using `uro`, `gf`, `qsreplace`, `freq`, and `nuclei`
+This repository is organized to make the tool easy to review and extend, with strong documentation and community guidelines.
 
 ---
 
-## 📁 Repository Structure
+## ✅ What’s Included
 
-- `believe.sh` — main automation script
-- `README.md` — project documentation and usage instructions
-- `CONTRIBUTING.md` — contribution and issue reporting guidelines
-- `LICENSE` — open-source MIT license
-- `.gitignore` — ignores common temporary and workspace files
+- `believe.sh` — primary reconnaissance automation script
+- `README.md` — polished project documentation
+- `CONTRIBUTING.md` — contribution and issue guidance
+- `SECURITY.md` — security reporting and responsible disclosure policy
+- `LICENSE` — MIT license
+- `CODE_OF_CONDUCT.md` — contributor standards
+- `.github/ISSUE_TEMPLATE/bug_report.md` — bug report template
+- `.github/PULL_REQUEST_TEMPLATE.md` — PR submission template
+
+---
+
+## ✨ Key Features
+
+- Subdomain discovery using `findomain-linux`, `subfinder`, `assetfinder`, `amass`, `github-subdomains`, and `puredns`
+- Live host validation using `httpx`
+- IP enumeration and port scanning via `domaintoip.sh` and `naabu`
+- URL collection from `gau`, `waybackurls`, and `ParamSpider`
+- URL filtering and candidate detection with `uro`, `gf`, `qsreplace`, `freq`, and `nuclei`
 
 ---
 
@@ -48,27 +51,54 @@ chmod +x believe.sh
 ./believe.sh example.com
 ```
 
-### Example output directories
+### Expected output structure
 
-The script creates a folder structure for each target domain:
+The script creates a target directory and saves reconnaissance results in structured files:
 
-- `example.com/`
-  - `urls/`
-  - `js_files/`
-  - `wordlists/`
-  - `gf/`
-  - `subdomains.txt`
-  - `open_ports.txt`
-  - `gf_xss.txt`
-  - `open_redirection.txt`
-  - `cves.txt`
-  - `vulnerabilities.txt`
+- `example.com/subdomains.txt`
+- `example.com/open_ports.txt`
+- `example.com/urls.txt`
+- `example.com/gf_xss.txt`
+- `example.com/open_redirection.txt`
+- `example.com/cves.txt`
+- `example.com/vulnerabilities.txt`
 
 ---
 
-## ⚙️ Prerequisites
+## ⚙️ Script Configuration
 
-The script expects the following tools to be installed and available in `PATH`:
+The current script contains hard-coded paths for tooling and configuration assets. For production use, update those values to match your environment.
+
+Example variables to review inside `believe.sh`:
+
+```bash
+resolvers="/root/resolvers.txt"
+wordlist="/root/wordlist/burte_force.txt"
+```
+
+Also update the following locations if needed:
+
+- `/root/token.txt`
+- `/root/config/config.yaml`
+- `/root/config.ini`
+- `/root/nuclei-templates/redirect.yaml`
+- `/root/nuclei-templates/cves`
+- `/root/nuclei-templates/vulnerabilities`
+- `~/tools/ParamSpider/paramspider.py`
+
+### Recommended configuration improvements
+
+- convert hard-coded paths to environment variables or script arguments
+- use local repository directories instead of `/root`
+- add a `--target` or `-d` option for domain input
+- add a `--config` option for path overrides
+- validate required tools before execution
+
+---
+
+## 🧩 Prerequisites
+
+Install the following tools and ensure they are available in `PATH`:
 
 - `bash`
 - `findomain-linux`
@@ -92,7 +122,7 @@ The script expects the following tools to be installed and available in `PATH`:
 
 ### Required configuration files
 
-The script currently uses several absolute paths, so the following files and directories must exist or be updated before running:
+The script currently depends on these files:
 
 - `/root/resolvers.txt`
 - `/root/wordlist/burte_force.txt`
@@ -106,30 +136,17 @@ The script currently uses several absolute paths, so the following files and dir
 
 ---
 
-## ⚠️ Important Notes
+## 🔒 Security and Ethics
 
-- This script is for **authorized security testing only**.
-- Do not use it against systems where you do not have permission.
-- Keep any API tokens, credentials, and sensitive files secure.
-- Review the script and customize paths for your environment before executing.
+This repository is intended for authorized security testing only. Do not run the script against systems where you do not have explicit permission.
 
----
-
-## 🧠 Improvements for production use
-
-Suggested enhancements for future versions:
-
-- add command-line argument validation and help text
-- avoid hard-coded `/root` paths and make file paths configurable
-- add error handling for missing dependencies and failed commands
-- separate enumeration and scanning phases for better control
-- output results to a timestamped report file
+If you discover a security problem in this project, follow the process outlined in `SECURITY.md`.
 
 ---
 
-## 🤝 Contribution
+## 🤝 Contributing
 
-See `CONTRIBUTING.md` for details on reporting issues, suggesting improvements, and submitting changes.
+Contributions are welcome. Please see `CONTRIBUTING.md` for issue reporting, PR guidelines, and project expectations.
 
 ---
 
