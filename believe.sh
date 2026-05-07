@@ -87,7 +87,7 @@ printf "${cyan}${logo}╭──────────────────�
   ${cyan}${greenbg} ✞ Believe ✞ ${end}        ${green}BRAIN POWER IS THE MAIN POWER.....${end}🧠
 
      
-     ${logo}${cyan} ➬ Coded By Rohan_Lew ${end}
+     ${logo}${cyan} ➬ Coded By ATIF ALAM ${end}
 ${cyan}${logo}╰───────────────────────────────────────────────────────────────────────────────╯"
 
 
